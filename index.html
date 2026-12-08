@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIQA Estetica – Epilare cu laser în Chișinău</title>
+<meta name="description" content="Epilare definitivă cu laser diodă (Elysion Pro U), cosmetologie și proceduri corporale cu radiofrecvență în Chișinău. Programări: 060093553.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0E;
+  --gold:#C5A059;
+  --rose:#E6C5B8;
+  --white:#FFFFFF;
+  --gray:#A1A1AA;
+  --line:rgba(255,255,255,.1);
+  --glass:rgba(255,255,255,.04);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--gray);font-family:var(--sans);font-weight:300;line-height:1.7;font-size:16px;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--white);line-height:1.1;letter-spacing:.01em}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+h3{font-size:1.6rem}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+section{padding:clamp(72px,10vw,130px) 0;position:relative}
+
+/* ambient background */
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.28}
+.b1{width:520px;height:520px;background:var(--gold);top:-140px;left:-120px;animation:d1 26s ease-in-out infinite alternate}
+.b2{width:460px;height:460px;background:var(--rose);top:38%;right:-160px;opacity:.16;animation:d2 32s ease-in-out infinite alternate}
+.b3{width:420px;height:420px;background:var(--gold);bottom:-160px;left:25%;opacity:.14;animation:d1 38s ease-in-out infinite alternate-reverse}
+@keyframes d1{to{transform:translate(120px,90px) scale(1.15)}}
+@keyframes d2{to{transform:translate(-140px,-80px) scale(.9)}}
+
+/* glass */
+.glass{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:20px}
+
+/* buttons with laser sweep */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1.8rem;border-radius:999px;font-weight:500;font-size:.95rem;letter-spacing:.02em;transition:transform .3s,box-shadow .3s,background .3s;isolation:isolate}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s ease;z-index:-1}
+.btn:hover::after{left:130%}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--rose),var(--gold));color:var(--bg);box-shadow:0 0 0 rgba(197,160,89,0)}
+.btn-primary:hover{box-shadow:0 8px 40px rgba(197,160,89,.45)}
+.btn-ghost{border:1px solid rgba(230,197,184,.45);color:var(--rose)}
+.btn-ghost:hover{background:rgba(230,197,184,.08)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,11,14,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+.logo{font-family:var(--serif);font-size:1.9rem;font-weight:600;letter-spacing:.28em;background:linear-gradient(110deg,var(--rose),var(--gold) 50%,var(--rose));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:metal 8s linear infinite}
+@keyframes metal{to{background-position:200% center}}
+.links{display:flex;gap:1.8rem;font-size:.9rem}
+.links a{color:var(--gray);transition:color .25s}
+.links a:hover{color:var(--rose)}
+.nav-r{display:flex;align-items:center;gap:.9rem}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{padding:.25rem .7rem;border-radius:999px;font-size:.8rem;color:var(--gray)}
+.lang button[aria-pressed="true"]{background:rgba(230,197,184,.18);color:var(--rose)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:var(--white);position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+.nav .btn{padding:.65rem 1.3rem;font-size:.85rem}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:130px;overflow:hidden}
+.scan{position:absolute;left:0;right:0;height:1px;top:0;background:linear-gradient(90deg,transparent,var(--rose),transparent);box-shadow:0 0 24px 2px rgba(230,197,184,.7);opacity:0;will-change:top,opacity;animation:scan 14s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes scan{0%{top:10%;opacity:0}8%{opacity:.9}35%{top:92%;opacity:.9}43%{top:92%;opacity:0}100%{top:92%;opacity:0}}
+.hero-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:4rem;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);margin-bottom:1.6rem;font-weight:400}
+.hero p.sub{font-size:1.1rem;max-width:34em;margin-bottom:2.2rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:1rem}
+.hero-card{padding:2rem}
+.hero-card h3{font-size:1.4rem;margin-bottom:1.2rem}
+.badge{display:flex;align-items:center;gap:.85rem;padding:.8rem 0;border-top:1px solid var(--line);color:var(--white);font-size:.95rem}
+.badge:first-of-type{border-top:0}
+.badge svg{flex:none;width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.hero-card .btn{width:100%}
+
+/* section head */
+.head{max-width:640px;margin-bottom:3rem}
+.head p{margin-top:1rem}
+
+/* pricing */
+.tabs{display:inline-flex;padding:5px;gap:4px;border:1px solid var(--line);border-radius:999px;margin-bottom:1.6rem;background:var(--glass)}
+.tab{padding:.7rem 1.4rem;border-radius:999px;font-size:.92rem;color:var(--gray);transition:.3s}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--rose),var(--gold));color:var(--bg);font-weight:500}
+.sub-tabs{display:flex;gap:1.4rem;margin-bottom:1.4rem}
+.sub-tabs button{padding:.3rem 0;color:var(--gray);border-bottom:1px solid transparent}
+.sub-tabs button[aria-pressed="true"]{color:var(--rose);border-color:var(--rose)}
+.zones{display:grid;grid-template-columns:1fr;max-width:820px}
+.zone .nm b{display:block;font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--white);line-height:1.2}
+.zone .nm small{display:block;font-size:.95rem;color:var(--gray);margin-top:.3rem}
+.zone{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line);color:var(--white)}
+.zone .nm{font-size:1.05rem}
+.zone .p{color:var(--rose);font-size:1rem;white-space:nowrap;font-weight:400}
+.price-cta{margin-top:2.5rem;display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+.price-cta p{font-size:.92rem}
+.price-cta a.tel{color:var(--rose);border-bottom:1px solid rgba(230,197,184,.4)}
+
+/* tech */
+.tech-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3.5rem;align-items:center}
+.tech-title{font-size:clamp(3rem,9vw,6.5rem);letter-spacing:.06em;background:linear-gradient(110deg,var(--white),var(--rose) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1.2rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.fcard{padding:1.5rem;min-height:170px;cursor:default;transition:.35s;text-align:left;display:block;width:100%}
+.fcard h3{font-size:1.35rem;margin-bottom:.6rem}
+.fcard p{font-size:.92rem;line-height:1.6}
+.fcard:hover,.fcard:focus-visible{transform:translateY(-6px);border-color:rgba(230,197,184,.5);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 40px rgba(197,160,89,.12)}
+
+/* stats / reviews */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:4rem}
+.stat{padding:2rem 1.5rem;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6vw,4rem);color:var(--rose);line-height:1}
+.stat span{font-size:.9rem}
+.ph-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:5rem}
+.ph{aspect-ratio:3/4;border:1px dashed rgba(230,197,184,.35);border-radius:20px;background:var(--glass);display:grid;place-items:center;color:var(--gray);font-family:var(--serif);font-size:1.4rem}
+.rev{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.rcard{flex:0 0 min(380px,85%);scroll-snap-align:start;padding:1.8rem}
+.rcard .stars{color:var(--gold);letter-spacing:.2em;margin-bottom:.8rem}
+.rcard p{color:var(--white);font-family:var(--serif);font-size:1.25rem;line-height:1.5;margin-bottom:1rem}
+.rcard span{font-size:.85rem}
+
+/* about */
+.about p{max-width:760px}
+.about p{font-size:1.1rem;margin-top:1.2rem}
+
+/* locations */
+.loc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.loc{padding:2.4rem 2.2rem;display:block}
+.loc .pin{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.5;margin-bottom:1.2rem}
+.loc h3{margin-bottom:.2rem;font-size:1.9rem}
+.loc .row{display:flex;gap:.8rem;margin-top:1.6rem;flex-wrap:wrap}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem 4rem;align-items:start;margin-bottom:3rem}
+.f-grid .f-col+.f-col{padding-top:.55rem;gap:.55rem}
+.f-grid .logo{display:inline-block;margin-bottom:.6rem}
+.f-grid a:hover{color:var(--rose)}
+.ig{display:inline-flex;align-items:center;gap:.6rem;margin-top:.9rem;padding:.6rem 1.1rem;border:1px solid rgba(230,197,184,.45);border-radius:999px;color:var(--rose);justify-self:start;transition:background .3s,border-color .3s}
+.ig svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ig:hover{background:rgba(230,197,184,.1);border-color:var(--rose)}
+.f-col{font-size:.92rem;display:grid;gap:.3rem;align-content:start}
+.legal{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem 2rem;font-size:.82rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.legal div{display:flex;gap:.8rem 2.2rem;flex-wrap:wrap}
+.lnk{font-size:inherit;color:var(--gray);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.25);transition:color .25s}
+.lnk:hover{color:var(--rose)}
+.lg-ov{position:fixed;inset:0;z-index:100;background:rgba(5,5,7,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1rem}
+.lg-ov.open{display:flex}
+.lg{width:min(760px,100%);max-height:88vh;display:flex;flex-direction:column;background:rgba(18,18,22,.94);animation:lgpop .35s ease}
+@keyframes lgpop{from{transform:translateY(16px);opacity:0}}
+.lg-h{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.6rem 1.8rem 1rem;border-bottom:1px solid var(--line)}
+.lg-h h3{font-size:1.8rem}
+.lg-h small{display:block;font-size:.8rem;margin-top:.3rem}
+.lg-x{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);color:var(--white);display:grid;place-items:center;padding:0}
+.lg-x svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none;display:block}
+.lg-b{overflow:auto;padding:1.2rem 1.8rem 1.8rem;font-size:.95rem;line-height:1.7;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.lg-b h4{font-family:var(--serif);font-weight:500;font-size:1.25rem;color:var(--white);margin:1.5rem 0 .4rem}
+.lg-b p{margin-bottom:.6rem}
+.lg-b ul{margin:.3rem 0 .8rem 1.2rem}
+.lg-b li{margin-bottom:.25rem}
+.lg-b a{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.lg-h,.lg-b{padding-left:1.2rem;padding-right:1.2rem}.lg-h h3{font-size:1.5rem}}
+
+.callalt{text-align:center;font-size:.85rem;margin-top:1.1rem}
+.callalt a{color:var(--rose)}
+
+
+@media(max-width:960px){
+  .links{position:fixed;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(11,11,14,.96);backdrop-filter:blur(16px);padding:.5rem 4%;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;z-index:-1}
+  .links.open{transform:none}
+  .links a{padding:1rem 0;border-bottom:1px solid var(--line);font-size:1rem}
+  .burger{display:flex}
+  .nav .btn{display:none}
+  .hero-grid,.tech-grid,.loc-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .f-grid .f-col:first-child{grid-column:1/-1}
+  .f-grid .f-col+.f-col{padding-top:0}
+  .ph-grid{grid-template-columns:repeat(2,1fr)!important}
+}
+@media(max-width:560px){
+  .zones,.cards,.stats{grid-template-columns:1fr}
+  .ph-grid{grid-template-columns:repeat(2,1fr)!important}
+  .hero{padding-top:110px}
+  .f-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="UNIQA Estetica">UNIQA</a>
+    <nav class="links" id="links" aria-label="Meniu">
+      <a href="#servicii" data-i18n="n_serv">Servicii</a>
+      <a href="#echipament" data-i18n="n_tech">Echipament</a>
+      <a href="#fotografii" data-i18n="n_photo">Fotografii</a>
+      <a href="#reviews" data-i18n="n_rev">Recenzii</a>
+      <a href="#despre" data-i18n="n_about">Despre Noi</a>
+      <a href="#locatii" data-i18n="n_loc">Locații</a>
+    </nav>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="ro" aria-pressed="true">RO</button>
+        <button data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="btn btn-primary" href="tel:+37360093553" data-i18n="n_cta">Programează-te</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="scan" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 data-i18n="h_title">Piele Perfect Fină. Fără Compromisuri.</h1>
+      <p class="sub" data-i18n="h_sub">Epilare definitivă cu laser diodă și cosmetologie în Chișinău. Echipament Elysion Pro U și proceduri corporale cu radiofrecvență.</p>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="#servicii" data-i18n="h_b2">Vezi Serviciile</a>
+      </div>
+    </div>
+    <aside class="glass hero-card">
+      <h3 data-i18n="h_card">De ce UNIQA</h3>
+      <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="h_t1">Epilare definitivă</span></div>
+      <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/></svg><span data-i18n="h_t2">Echipament Elysion Pro U</span></div>
+      <div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="h_t3">Cosmetologie și radiofrecvență</span></div>
+      <div style="height:1.2rem"></div>
+    </aside>
+  </div>
+</section>
+
+<section id="servicii">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="p_title">Servicii</h2>
+      <p data-i18n="p_intro">Prețurile se comunică la programare sau la consultație.</p>
+    </div>
+    <div class="zones" id="zones"></div>
+    <div class="price-cta">
+      <a class="btn btn-primary" href="tel:+37360093553" data-i18n="p_call">Sună pentru programare</a>
+    </div>
+  </div>
+</section>
+
+<section id="echipament">
+  <div class="wrap tech-grid">
+    <div>
+      <h2 class="tech-title">ELYSION PRO U</h2>
+      <p data-i18n="t_sub">Epilare definitivă cu laser diodă.</p>
+    </div>
+    <div class="cards">
+      <button class="glass fcard"><h3 data-i18n="t1h">Laser cu diodă</h3><p data-i18n="t1p">Echipamentul Elysion Pro U lucrează cu laser cu diodă, pentru epilare definitivă.</p></button>
+      <button class="glass fcard"><h3 data-i18n="t2h">Rezultate vizibile</h3><p data-i18n="t2p">Clientele spun că părul crește mai încet încă după primele proceduri.</p></button>
+      <button class="glass fcard"><h3 data-i18n="t3h">Consultație înainte</h3><p data-i18n="t3p">Stabilim împreună zonele și numărul de ședințe potrivite pentru tine.</p></button>
+      <button class="glass fcard"><h3 data-i18n="t4h">Radiofrecvență</h3><p data-i18n="t4p">Proceduri corporale cu radiofrecvență, pentru îngrijirea corpului.</p></button>
+    </div>
+  </div>
+</section>
+
+<section id="recenzii">
+  <div class="wrap">
+    <div class="stats">
+      <div class="glass stat"><b data-count="5000" data-suffix="+">5.000+</b><span data-i18n="s1">Clienți mulțumiți</span></div>
+      <div class="glass stat"><b data-count="3" data-suffix="">3</b><span data-i18n="s2">Direcții de servicii</span></div>
+      <div class="glass stat"><b data-count="6" data-suffix="">6</b><span data-i18n="s3">Zile pe săptămână</span></div>
+    </div>
+    <div class="head" id="fotografii"><h2 data-i18n="ph_title">Fotografii</h2></div>
+    <div class="ph-grid">
+      <div class="ph" role="img" aria-label="Photo"><span>Photo</span></div>
+      <div class="ph" role="img" aria-label="Photo"><span>Photo</span></div>
+      <div class="ph" role="img" aria-label="Photo"><span>Photo</span></div>
+      <div class="ph" role="img" aria-label="Photo"><span>Photo</span></div>
+    </div>
+    <div class="head" id="reviews"><h2 data-i18n="r_title">Recenzii</h2></div>
+    <div class="rev" tabindex="0" aria-label="Recenzii">
+      <figure class="glass rcard"><div class="stars" aria-label="5/5">★★★★★</div><p data-i18n="r1"></p><span data-i18n="w1">Ana</span></figure>
+      <figure class="glass rcard"><div class="stars" aria-label="5/5">★★★★★</div><p data-i18n="r2"></p><span data-i18n="w2">Cristina</span></figure>
+      <figure class="glass rcard"><div class="stars" aria-label="5/5">★★★★★</div><p data-i18n="r3"></p><span data-i18n="w3">Diana</span></figure>
+      <figure class="glass rcard"><div class="stars" aria-label="5/5">★★★★★</div><p data-i18n="r4"></p><span data-i18n="w4">Irina</span></figure>
+      <figure class="glass rcard"><div class="stars" aria-label="5/5">★★★★★</div><p data-i18n="r5"></p><span data-i18n="w5">Natalia</span></figure>
+      <figure class="glass rcard"><div class="stars" aria-label="5/5">★★★★★</div><p data-i18n="r6"></p><span data-i18n="w6">Victoria</span></figure>
+    </div>
+  </div>
+</section>
+
+<section id="despre">
+  <div class="wrap about">
+    <h2 data-i18n="a_title">Despre Noi</h2>
+    <p data-i18n="a_p1">UNIQA Estetica este un salon din Chișinău specializat în epilare definitivă cu laser diodă, cosmetologie și proceduri corporale cu radiofrecvență. Lucrăm cu echipamentul Elysion Pro U.</p>
+    <p data-i18n="a_p2">Te așteptăm de luni până sâmbătă, între 9:00 și 19:00, pe str. Ismail 31.</p>
+  </div>
+</section>
+
+<section id="locatii">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="l_title">Locație și program</h2></div>
+    <div class="loc-grid">
+      <article class="glass loc">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+        <h3 data-i18n="l_a">Str. Ismail 31</h3><span data-i18n="l_a2">Chișinău, Moldova</span>
+        <div class="row"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=str.+Ismail+31+Chisinau" data-i18n="l_map">Deschide în Maps</a></div>
+      </article>
+      <article class="glass loc">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3 data-i18n="l_p">Program</h3><span data-i18n="hours">Luni - Sâmbătă: 09:00 - 19:00</span>
+        <div class="row"><a class="btn btn-ghost" href="tel:+37360093553">060093553</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-col"><a href="#top" class="logo">UNIQA</a><span data-i18n="f_tag">Epilare cu laser diodă & cosmetologie în Chișinău</span><a class="ig" href="https://www.instagram.com/uniqa_estetica.md?knvt=MjVqZDg0ZWttcmNw" target="_blank" rel="noopener" aria-label="Instagram @uniqa_estetica.md"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div>
+      <div class="f-col"><a href="tel:+37360093553">060093553</a><span data-i18n="hours">Luni - Sâmbătă: 09:00 - 19:00</span></div>
+      <div class="f-col"><span data-i18n="l_a">Str. Ismail 31</span><span data-i18n="l_a2">Chișinău, Moldova</span></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> UNIQA Estetica</span><div><button type="button" class="lnk" data-legal="privacy" data-i18n="f_priv">Politica de confidențialitate</button><button type="button" class="lnk" data-legal="terms" data-i18n="f_terms">Termeni și condiții</button></div></div>
+  </div>
+</footer>
+
+
+<div class="lg-ov" id="lgov" role="dialog" aria-modal="true" aria-labelledby="lgt">
+  <div class="glass lg">
+    <div class="lg-h"><div><h3 id="lgt"></h3><small id="lgu"></small></div><button type="button" class="lg-x" id="lgx" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11"/></svg></button></div>
+    <div class="lg-b" id="lgb" tabindex="0"></div>
+  </div>
+</div>
+
+<script>
+const T={
+ro:{n_serv:"Servicii",n_tech:"Echipament",n_photo:"Fotografii",n_about:"Despre Noi",n_loc:"Locație",n_rev:"Recenzii",n_cta:"Programează-te",h_title:"Piele Perfect Fină. Fără Compromisuri.",h_sub:"Epilare definitivă cu laser diodă și cosmetologie în Chișinău. Echipament Elysion Pro U și proceduri corporale cu radiofrecvență.",h_b2:"Vezi Serviciile",h_card:"De ce UNIQA",h_t1:"Epilare definitivă",h_t2:"Echipament Elysion Pro U",h_t3:"Cosmetologie și radiofrecvență",hours:"Luni - Sâmbătă: 09:00 - 19:00",p_title:"Servicii",p_intro:"Prețurile se comunică la programare sau la consultație.",p_call:"Sună pentru programare",sv1:"Epilare definitivă cu laser diodă",sv1d:"Epilare definitivă cu echipamentul Elysion Pro U.",sv2:"Cosmetologie",sv2d:"Îngrijire și proceduri cosmetice pentru piele.",sv3:"Proceduri corporale cu radiofrecvență",sv3d:"Proceduri pentru corp cu radiofrecvență.",t_sub:"Epilare definitivă cu laser diodă.",t1h:"Laser cu diodă",t1p:"Echipamentul Elysion Pro U lucrează cu laser cu diodă, pentru epilare definitivă.",t2h:"Rezultate vizibile",t2p:"Clientele spun că părul crește mai încet încă după primele proceduri.",t3h:"Consultație înainte",t3p:"Stabilim împreună zonele și numărul de ședințe potrivite pentru tine.",t4h:"Radiofrecvență",t4p:"Proceduri corporale cu radiofrecvență, pentru îngrijirea corpului.",s1:"Clienți mulțumiți",s2:"Direcții de servicii",s3:"Zile pe săptămână",ph_title:"Fotografii",r_title:"Recenzii",w1:"Ana",w2:"Cristina",w3:"Diana",w4:"Irina",w5:"Natalia",w6:"Victoria",r1:"Am făcut abia o procedură, creșterea părului a încetinit, sunt foarte mulțumită !!",r2:"Vreau să vă mulțumesc, am scăpat de păr, vin la întreținere!",r3:"Sunt atât de mulțumită că am recomandat și prietenelor 😆🥰",r4:"Sunt abia la început, am 2 proceduri, din prima procedură am rămas uimită de rezultat!",r5:"Am 6 proceduri și sunt mega mulțumită 🥰",r6:"Cea mai bună decizie 😁 îmi pare rău că nu am început mai devreme",a_title:"Despre Noi",a_p1:"UNIQA Estetica este un salon din Chișinău specializat în epilare definitivă cu laser diodă, cosmetologie și proceduri corporale cu radiofrecvență. Lucrăm cu echipamentul Elysion Pro U.",a_p2:"Te așteptăm de luni până sâmbătă, între 9:00 și 19:00, pe str. Ismail 31.",l_title:"Locație și program",l_a:"Str. Ismail 31",l_a2:"Chișinău, Moldova",l_p:"Program",l_map:"Deschide în Maps",f_tag:"Epilare cu laser diodă & cosmetologie în Chișinău",f_priv:"Politica de confidențialitate",f_terms:"Termeni și condiții"},
+ru:{n_serv:"Услуги",n_tech:"Оборудование",n_photo:"Фотографии",n_about:"О нас",n_loc:"Адрес",n_rev:"Отзывы",n_cta:"Записаться",h_title:"Идеально гладкая кожа. Без компромиссов.",h_sub:"Окончательная лазерная эпиляция диодным лазером и косметология в Кишинёве. Оборудование Elysion Pro U и процедуры для тела с радиочастотой.",h_b2:"Смотреть услуги",h_card:"Почему UNIQA",h_t1:"Эпиляция навсегда",h_t2:"Оборудование Elysion Pro U",h_t3:"Косметология и радиочастота",hours:"Пн - Сб: 09:00 - 19:00",p_title:"Услуги",p_intro:"Цены сообщаем при записи или на консультации.",p_call:"Позвонить для записи",sv1:"Лазерная эпиляция диодным лазером",sv1d:"Окончательная эпиляция на оборудовании Elysion Pro U.",sv2:"Косметология",sv2d:"Уход за кожей и косметические процедуры.",sv3:"Процедуры для тела с радиочастотой",sv3d:"Радиочастотные процедуры для тела.",t_sub:"Окончательная эпиляция диодным лазером.",t1h:"Диодный лазер",t1p:"Elysion Pro U работает с диодным лазером для окончательной эпиляции.",t2h:"Заметный результат",t2p:"Клиентки говорят, что волосы растут медленнее уже после первых процедур.",t3h:"Консультация заранее",t3p:"Вместе подбираем зоны и нужное количество сеансов.",t4h:"Радиочастота",t4p:"Радиочастотные процедуры для ухода за телом.",s1:"Довольных клиентов",s2:"Направления услуг",s3:"Дней в неделю",ph_title:"Фотографии",r_title:"Отзывы",w1:"Анна",w2:"Кристина",w3:"Диана",w4:"Ирина",w5:"Наталья",w6:"Виктория",r1:"Сделала всего одну процедуру, рост волос замедлился, очень довольна!!",r2:"Хочу вас поблагодарить, я избавилась от волос, прихожу на поддержку!",r3:"Я так довольна, что порекомендовала подругам 😆🥰",r4:"Я только в начале пути, сделала 2 процедуры, после первой осталась в восторге от результата!",r5:"У меня уже 6 процедур, и я безумно довольна 🥰",r6:"Лучшее решение 😁 жалею, что не начала раньше",a_title:"О нас",a_p1:"UNIQA Estetica — салон в Кишинёве, специализирующийся на окончательной эпиляции диодным лазером, косметологии и процедурах для тела с радиочастотой. Мы работаем на оборудовании Elysion Pro U.",a_p2:"Ждём вас с понедельника по субботу, с 9:00 до 19:00, на ул. Исмаил 31.",l_title:"Адрес и график",l_a:"ул. Исмаил 31",l_a2:"Кишинёв, Молдова",l_p:"График работы",l_map:"Открыть на карте",f_tag:"Эпиляция диодным лазером и косметология в Кишинёве",f_priv:"Политика конфиденциальности",f_terms:"Условия использования"}
+};
+const SV=["sv1","sv2","sv3"];
+let lang='ro';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const t=k=>T[lang][k]||k;
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  renderCalc();
+}
+function renderCalc(){
+  $('#zones').innerHTML=SV.map(k=>`<div class="zone"><span class="nm"><b>${t(k)}</b><small>${t(k+'d')}</small></span></div>`).join('');
+}
+$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;applyLang()}));
+
+/* nav */
+const burger=$('#burger'),links=$('#links');
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+/* ripple */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.btn');if(!b)return;
+  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');
+  d.className='ripple';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+  b.appendChild(d);setTimeout(()=>d.remove(),600);
+});
+
+/* locations */
+/* counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;io.unobserve(e.target);
+  const el=e.target,to=+el.dataset.count,suf=el.dataset.suffix,t0=performance.now();
+  (function f(n){const k=Math.min((n-t0)/1400,1),v=Math.round(to*(1-Math.pow(1-k,3)));
+    el.textContent=v.toLocaleString('ro-RO')+(k===1?suf:'');if(k<1)requestAnimationFrame(f)})(t0);
+}),{threshold:.6});
+$$('[data-count]').forEach(el=>io.observe(el));
+
+
+const LEGAL={
+ro:{
+ upd:"Ultima actualizare: decembrie 2026",
+ privacy:{title:"Politica de confidențialitate",html:`
+<p>Această politică explică ce date prelucrează UNIQA Estetica (salon de epilare cu laser și cosmetologie, Chișinău, Republica Moldova) atunci când vizitezi acest site sau ne contactezi telefonic.</p>
+<h4>1. Operatorul datelor</h4>
+<p>UNIQA Estetica, la adresa: str. Ismail 31, Chișinău. Telefon: <a href="tel:+37360093553">060093553</a>.</p>
+<h4>2. Ce date prelucrăm</h4>
+<ul>
+<li><b>Programări telefonice:</b> numele tău, numărul de telefon, serviciul dorit, data și ora programării.</li>
+<li><b>La consultație și în timpul serviciilor:</b> informațiile pe care ni le comunici despre starea pielii și sănătatea ta, necesare pentru a efectua procedura în siguranță (de exemplu contraindicații).</li>
+<li><b>Site-ul:</b> nu conține formulare și nu colectează datele tale prin ele. Site-ul nu setează cookie-uri proprii și nu folosește instrumente de publicitate.</li>
+</ul>
+<h4>3. Scopurile prelucrării</h4>
+<ul>
+<li>stabilirea, confirmarea și modificarea programărilor;</li>
+<li>efectuarea în siguranță a serviciilor solicitate;</li>
+<li>răspunsul la întrebările tale;</li>
+<li>respectarea obligațiilor legale.</li>
+</ul>
+<h4>4. Temeiul prelucrării</h4>
+<p>Prelucrăm datele pe baza consimțământului tău (când ne suni sau ne comunici datele), a executării serviciului solicitat și a obligațiilor prevăzute de legislația Republicii Moldova.</p>
+<h4>5. Servicii externe folosite de site</h4>
+<ul>
+<li><b>Google Fonts:</b> fonturile paginii se încarcă de la Google, deci adresa ta IP poate fi transmisă către Google.</li>
+<li><b>Google Maps:</b> dacă apeși „Deschide în Maps”, vei fi dus pe site-ul Google Maps, care are propria politică de confidențialitate.</li>
+<li><b>Instagram:</b> linkul din footer te duce pe Instagram, care are propria politică de confidențialitate.</li>
+</ul>
+<h4>6. Cui transmitem datele</h4>
+<p>Nu vindem și nu transmitem datele tale către terți, cu excepția cazurilor în care legea ne obligă sau a furnizorilor care ne ajută să organizăm activitatea (de exemplu un sistem de programări), sub obligația de confidențialitate.</p>
+<h4>7. Cât păstrăm datele</h4>
+<p>Păstrăm datele doar cât este necesar scopurilor de mai sus sau cât cere legea.</p>
+<h4>8. Drepturile tale</h4>
+<p>Conform legislației Republicii Moldova privind protecția datelor cu caracter personal, ai dreptul să:</p>
+<ul>
+<li>afli ce date despre tine prelucrăm și să primești o copie;</li>
+<li>ceri corectarea sau ștergerea datelor;</li>
+<li>ceri restricționarea prelucrării sau să te opui acesteia;</li>
+<li>îți retragi consimțământul în orice moment;</li>
+<li>depui o plângere la Centrul Național pentru Protecția Datelor cu Caracter Personal.</li>
+</ul>
+<p>Pentru orice cerere, sună-ne la <a href="tel:+37360093553">060093553</a> sau scrie-ne pe Instagram: <a href="https://www.instagram.com/uniqa_estetica.md" target="_blank" rel="noopener">@uniqa_estetica.md</a>.</p>
+<h4>9. Modificări</h4>
+<p>Putem actualiza această politică. Versiunea curentă este cea publicată pe această pagină.</p>`},
+ terms:{title:"Termeni și condiții",html:`
+<p>Prin utilizarea acestui site și prin programarea la UNIQA Estetica ești de acord cu termenii de mai jos.</p>
+<h4>1. Despre site</h4>
+<p>Site-ul are caracter informativ: prezintă serviciile, echipamentul și datele de contact UNIQA Estetica. Informațiile nu înlocuiesc consultația cu specialistul.</p>
+<h4>2. Programări</h4>
+<ul>
+<li>Programările se fac <b>telefonic</b>, la numărul <a href="tel:+37360093553">060093553</a>.</li>
+<li>Programarea este confirmată după ce stabilim împreună serviciul, locația, data și ora.</li>
+<li>Adresa noastră: str. Ismail 31, Chișinău. Program: luni - sâmbătă, 09:00 - 19:00.</li>
+</ul>
+<h4>3. Modificarea sau anularea programării</h4>
+<p>Dacă nu poți ajunge, te rugăm să ne suni din timp, ca să putem oferi ora altei persoane. Dacă întârzii, ședința poate fi scurtată pentru a nu afecta programările următoare.</p>
+<h4>4. Prețuri</h4>
+<ul>
+<li>Prețurile se comunică la programare sau la consultație, în funcție de serviciul și zonele alese, și sunt exprimate în lei moldovenești (MDL).</li>
+<li>Ne rezervăm dreptul de a actualiza prețurile; programările deja confirmate nu sunt afectate.</li>
+</ul>
+<h4>5. Sănătatea ta și contraindicațiile</h4>
+<ul>
+<li>Înainte de procedură, anunță-ne despre starea ta de sănătate, medicamentele pe care le iei, sarcină sau alăptare, afecțiuni ale pielii, bronzul recent sau alte situații relevante.</li>
+<li>Pentru unele situații, specialistul poate amâna sau refuza procedura, pentru siguranța ta.</li>
+<li>Urmează recomandările primite înainte și după procedură.</li>
+</ul>
+<h4>6. Rezultate</h4>
+<p>Rezultatele epilării cu laser și ale procedurilor corporale diferă de la o persoană la alta, în funcție de tipul pielii, al părului și de respectarea recomandărilor. Numărul de ședințe necesare se stabilește la consultație.</p>
+<h4>7. Proprietate intelectuală</h4>
+<p>Textele, denumirea UNIQA Estetica, logo-ul și imaginile de pe site aparțin UNIQA Estetica și nu pot fi copiate sau folosite fără acordul nostru.</p>
+<h4>8. Linkuri externe</h4>
+<p>Site-ul conține linkuri către Google Maps și Instagram. Nu răspundem pentru conținutul sau politicile acestor site-uri.</p>
+<h4>9. Date personale</h4>
+<p>Modul în care prelucrăm datele tale este descris în Politica de confidențialitate.</p>
+<h4>10. Legea aplicabilă</h4>
+<p>Acești termeni sunt guvernați de legislația Republicii Moldova.</p>
+<h4>11. Contact</h4>
+<p>Telefon: <a href="tel:+37360093553">060093553</a> · Instagram: <a href="https://www.instagram.com/uniqa_estetica.md" target="_blank" rel="noopener">@uniqa_estetica.md</a></p>`}
+},
+ru:{
+ upd:"Последнее обновление: декабрь 2026",
+ privacy:{title:"Политика конфиденциальности",html:`
+<p>Эта политика объясняет, какие данные обрабатывает UNIQA Estetica (салон лазерной эпиляции и косметологии, Кишинёв, Республика Молдова), когда вы посещаете сайт или звоните нам.</p>
+<h4>1. Оператор данных</h4>
+<p>UNIQA Estetica, адрес: ул. Исмаил 31, Кишинёв. Телефон: <a href="tel:+37360093553">060093553</a>.</p>
+<h4>2. Какие данные мы обрабатываем</h4>
+<ul>
+<li><b>Запись по телефону:</b> ваше имя, номер телефона, желаемая услуга, дата и время записи.</li>
+<li><b>На консультации и во время услуг:</b> сведения о состоянии кожи и здоровья, которые вы нам сообщаете и которые нужны для безопасного проведения процедуры (например, противопоказания).</li>
+<li><b>Сайт:</b> на сайте нет форм, и он не собирает ваши данные через них. Сайт не устанавливает собственные файлы cookie и не использует рекламные инструменты.</li>
+</ul>
+<h4>3. Цели обработки</h4>
+<ul>
+<li>назначение, подтверждение и изменение записи;</li>
+<li>безопасное оказание выбранных услуг;</li>
+<li>ответы на ваши вопросы;</li>
+<li>выполнение требований закона.</li>
+</ul>
+<h4>4. Основание обработки</h4>
+<p>Мы обрабатываем данные на основании вашего согласия (когда вы звоните или сообщаете данные), для оказания запрошенной услуги и для исполнения обязанностей, установленных законодательством Республики Молдова.</p>
+<h4>5. Внешние сервисы на сайте</h4>
+<ul>
+<li><b>Google Fonts:</b> шрифты страницы загружаются с серверов Google, поэтому ваш IP-адрес может передаваться Google.</li>
+<li><b>Google Maps:</b> по кнопке «Открыть на карте» вы переходите на сайт Google Maps с его собственной политикой конфиденциальности.</li>
+<li><b>Instagram:</b> ссылка в подвале ведёт на Instagram с его собственной политикой конфиденциальности.</li>
+</ul>
+<h4>6. Кому мы передаём данные</h4>
+<p>Мы не продаём и не передаём ваши данные третьим лицам, кроме случаев, когда этого требует закон, и поставщиков, помогающих организовать работу (например, система записи), которые обязаны соблюдать конфиденциальность.</p>
+<h4>7. Сколько мы храним данные</h4>
+<p>Мы храним данные только столько, сколько нужно для указанных целей или сколько требует закон.</p>
+<h4>8. Ваши права</h4>
+<p>Согласно законодательству Республики Молдова о защите персональных данных, вы вправе:</p>
+<ul>
+<li>узнать, какие данные о вас мы обрабатываем, и получить их копию;</li>
+<li>потребовать исправления или удаления данных;</li>
+<li>потребовать ограничения обработки или возразить против неё;</li>
+<li>в любой момент отозвать согласие;</li>
+<li>подать жалобу в Национальный центр по защите персональных данных.</li>
+</ul>
+<p>По любым запросам звоните <a href="tel:+37360093553">060093553</a> или пишите в Instagram: <a href="https://www.instagram.com/uniqa_estetica.md" target="_blank" rel="noopener">@uniqa_estetica.md</a>.</p>
+<h4>9. Изменения</h4>
+<p>Мы можем обновлять эту политику. Действует версия, опубликованная на этой странице.</p>`},
+ terms:{title:"Условия использования",html:`
+<p>Пользуясь сайтом и записываясь в UNIQA Estetica, вы соглашаетесь с условиями ниже.</p>
+<h4>1. О сайте</h4>
+<p>Сайт носит информационный характер: он представляет услуги, оборудование и контакты UNIQA Estetica. Информация не заменяет консультацию специалиста.</p>
+<h4>2. Запись</h4>
+<ul>
+<li>Запись проводится <b>по телефону</b>: <a href="tel:+37360093553">060093553</a>.</li>
+<li>Запись считается подтверждённой, когда мы вместе согласовали услугу, адрес, дату и время.</li>
+<li>Наш адрес: ул. Исмаил 31, Кишинёв. График: понедельник - суббота, 09:00 - 19:00.</li>
+</ul>
+<h4>3. Изменение или отмена записи</h4>
+<p>Если вы не можете прийти, пожалуйста, позвоните заранее, чтобы мы могли предложить время другому клиенту. При опоздании сеанс может быть сокращён, чтобы не сдвигать следующие записи.</p>
+<h4>4. Цены</h4>
+<ul>
+<li>Цены сообщаются при записи или на консультации в зависимости от услуги и выбранных зон и указываются в молдавских леях (MDL).</li>
+<li>Мы вправе обновлять цены; уже подтверждённые записи это не затрагивает.</li>
+</ul>
+<h4>5. Ваше здоровье и противопоказания</h4>
+<ul>
+<li>Перед процедурой сообщите нам о состоянии здоровья, принимаемых лекарствах, беременности или кормлении грудью, заболеваниях кожи, недавнем загаре и других важных обстоятельствах.</li>
+<li>В некоторых случаях специалист может перенести процедуру или отказать в ней ради вашей безопасности.</li>
+<li>Следуйте рекомендациям до и после процедуры.</li>
+</ul>
+<h4>6. Результаты</h4>
+<p>Результаты лазерной эпиляции и процедур для тела индивидуальны и зависят от типа кожи и волос и от соблюдения рекомендаций. Необходимое число сеансов определяется на консультации.</p>
+<h4>7. Интеллектуальная собственность</h4>
+<p>Тексты, название UNIQA Estetica, логотип и изображения на сайте принадлежат UNIQA Estetica и не могут копироваться или использоваться без нашего согласия.</p>
+<h4>8. Внешние ссылки</h4>
+<p>На сайте есть ссылки на Google Maps и Instagram. Мы не отвечаем за содержание и политику этих сайтов.</p>
+<h4>9. Персональные данные</h4>
+<p>Порядок обработки ваших данных описан в Политике конфиденциальности.</p>
+<h4>10. Применимое право</h4>
+<p>К этим условиям применяется законодательство Республики Молдова.</p>
+<h4>11. Контакты</h4>
+<p>Телефон: <a href="tel:+37360093553">060093553</a> · Instagram: <a href="https://www.instagram.com/uniqa_estetica.md" target="_blank" rel="noopener">@uniqa_estetica.md</a></p>`}
+}};
+const lgov=$('#lgov');let lgFrom=null;
+function openLegal(k,btn){
+  const d=LEGAL[lang][k];
+  $('#lgt').textContent=d.title;$('#lgu').textContent=LEGAL[lang].upd;$('#lgb').innerHTML=d.html;$('#lgb').scrollTop=0;
+  lgFrom=btn;lgov.classList.add('open');document.body.style.overflow='hidden';$('#lgx').focus();
+}
+function closeLegal(){lgov.classList.remove('open');document.body.style.overflow='';if(lgFrom)lgFrom.focus()}
+$$('[data-legal]').forEach(b=>b.addEventListener('click',()=>openLegal(b.dataset.legal,b)));
+$('#lgx').addEventListener('click',closeLegal);
+lgov.addEventListener('click',e=>{if(e.target===lgov)closeLegal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lgov.classList.contains('open'))closeLegal()});
+$('#yr').textContent=new Date().getFullYear();
+applyLang();
+</script>
+</body>
+</html>
